@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="flag_eu" />
+    <drawable name="flag_us" />
+    <drawable name="flag_gb" />
+</resources>
