@@ -1,41 +1,42 @@
 package com.example.hazi_6;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
-import android.widget.ListView;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-import java.util.ArrayList;
-import java.util.List;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String FRAG1_TAG = "Fragment1Tag";
+    private static final String FRAG2_TAG = "Fragment2Tag";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
 
 
+        if (savedInstanceState == null) {
 
+            FragmentManager fragmentManager = getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
 
-        });
-        ListView listView = findViewById(R.id.listview);
-        List<Currency> currencies = new ArrayList<>();
-        currencies=Currency.getCurrencies();
-        CurrencyAdapter adapter = new CurrencyAdapter(this, currencies);
-        listView.setAdapter(adapter);
+            if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                fragmentTransaction.add(R.id.fragment_container_1, new Fragment1(), FRAG1_TAG);
+                fragmentTransaction.add(R.id.fragment_container_2, new Fragment2(), FRAG2_TAG);
+
+            } else {
+
+                if (fragmentManager.findFragmentByTag(FRAG2_TAG) != null) {
+                    fragmentTransaction.remove(fragmentManager.findFragmentByTag(FRAG2_TAG));
+                }
+
+                fragmentTransaction.add(R.id.fragment_container_1, new Fragment1(), FRAG1_TAG);
+            }
+
+            fragmentTransaction.commit();
+        }
 
 
     }
-
-
 }

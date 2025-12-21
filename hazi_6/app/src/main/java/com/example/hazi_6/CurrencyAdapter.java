@@ -1,5 +1,6 @@
 package com.example.hazi_6;
 
+
 import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
